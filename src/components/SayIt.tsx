@@ -7,42 +7,62 @@ import { FOCUS } from '../lib/ui';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const SpeechRec: any = typeof window !== 'undefined' ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) : null;
 
+// True when launched from the iPhone/Android home screen (speech recognition is unreliable there)
+const STANDALONE = typeof window !== 'undefined' && (
+  (navigator as unknown as { standalone?: boolean }).standalone === true ||
+  window.matchMedia('(display-mode: standalone)').matches
+);
+
+const KEYBOARD_TIP = 'Tip: tap the mic on your keyboard to dictate. Add the Greek keyboard in Settings › General › Keyboards, and turn on Dictation.';
+
 export function SayIt({ item, onResult, result, revealed, onReveal }: { item: DrillItem; onResult: (r: CheckResult) => void; result: CheckResult | null; revealed: boolean; onReveal: () => void }) {
   const [text, setText] = useState('');
   const [listening, setListening] = useState(false);
   const [micMsg, setMicMsg] = useState('');
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recRef = useRef<any>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { setText(''); setMicMsg(''); recRef.current?.abort?.(); setListening(false); }, [item.id]);
 
   const check = (val = text) => { if (val.trim()) onResult(checkAnswer(item.tokens, val)); };
 
   const listen = () => {
-    if (!SpeechRec) { setMicMsg('Speech input isn’t supported in this browser. Type instead, or say it aloud and tap Reveal.'); return; }
+    if (!SpeechRec || STANDALONE) { setMicMsg(KEYBOARD_TIP + (STANDALONE ? ' (The in-app mic only works when opened in Safari, not from the home screen.)' : '')); inputRef.current?.focus(); return; }
     if (listening) { recRef.current?.stop(); return; }
     try {
       const r = new SpeechRec();
       r.lang = 'el-GR'; r.interimResults = true; r.maxAlternatives = 1;
+      let heard = false;
+      // If the browser never starts capturing audio, fall back to keyboard dictation
+      const watchdog = window.setTimeout(() => {
+        if (!heard) { try { r.abort(); } catch { /* ignore */ } setListening(false); setMicMsg('Mic didn’t start. ' + KEYBOARD_TIP); inputRef.current?.focus(); }
+      }, 4000);
+      r.onaudiostart = () => { heard = true; window.clearTimeout(watchdog); };
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       r.onresult = (e: any) => {
+        heard = true; window.clearTimeout(watchdog);
         const said = Array.from(e.results).map((x: any) => x[0].transcript).join(' ');
         setText(said);
         if (e.results[e.results.length - 1].isFinal) check(said);
       };
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      r.onerror = (e: any) => setMicMsg(e.error === 'not-allowed' || e.error === 'service-not-allowed'
-        ? 'Mic is blocked here. Type instead, or open the deployed app to speak.' : `Mic error: ${e.error}`);
-      r.onend = () => setListening(false);
+      r.onerror = (e: any) => {
+        window.clearTimeout(watchdog);
+        setMicMsg(e.error === 'not-allowed' || e.error === 'service-not-allowed'
+          ? 'Mic blocked. Allow it for this site (Safari › aA › Website Settings) and turn on Dictation in Settings › General › Keyboard. ' + KEYBOARD_TIP
+          : e.error === 'no-speech' ? 'Didn’t hear anything. Tap the mic and try again.' : `Mic error: ${e.error}. ` + KEYBOARD_TIP);
+      };
+      r.onend = () => { window.clearTimeout(watchdog); setListening(false); };
       recRef.current = r; r.start(); setListening(true); setMicMsg('');
-    } catch { setMicMsg('Mic is blocked here. Type instead, or open the deployed app to speak.'); }
+    } catch { setMicMsg(KEYBOARD_TIP); }
   };
 
   const done = !!result || revealed;
   return (
     <div className="flex flex-col gap-3">
       <form className="flex gap-2" onSubmit={e => { e.preventDefault(); check(); }}>
-        <input value={text} onChange={e => setText(e.target.value)} lang="el" autoComplete="off" autoCapitalize="sentences" spellCheck={false}
+        <input ref={inputRef} value={text} onChange={e => setText(e.target.value)} lang="el" autoComplete="off" autoCapitalize="sentences" spellCheck={false}
           placeholder="Γράψε την πρόταση…" disabled={done}
           className={`min-h-[52px] w-full rounded-xl border-2 border-ink/15 bg-transparent px-4 text-lg font-semibold placeholder:font-normal placeholder:text-ink/35 dark:border-white/20 dark:placeholder:text-white/35 ${FOCUS}`} />
         <button type="button" onClick={listen} disabled={done} aria-label={listening ? 'Stop listening' : 'Speak the sentence'}
@@ -52,7 +72,7 @@ export function SayIt({ item, onResult, result, revealed, onReveal }: { item: Dr
           </svg>
         </button>
       </form>
-      {micMsg && <p className="text-sm text-belt">{micMsg}</p>}
+      {micMsg ? <p className="text-sm text-belt">{micMsg}</p> : !done && <p className="text-xs text-ink/50 dark:text-white/50">Dictate: tap the mic on your keyboard (Greek keyboard on).</p>}
       {!done && (
         <div className="flex gap-2">
           <button onClick={() => check()} className={`min-h-[48px] flex-1 rounded-xl bg-mat font-semibold text-white ${FOCUS}`}>Check</button>
