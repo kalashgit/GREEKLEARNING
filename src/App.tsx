@@ -80,7 +80,7 @@ export default function App() {
           <nav className="flex w-full rounded-xl bg-ink/10 p-1 sm:w-auto dark:bg-white/10" aria-label="Practice mode">
             {MODES.map(([m, l]) => (
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => changeMode(m)}
-                className={`min-h-[40px] flex-1 rounded-lg px-3 text-sm font-semibold transition sm:flex-none sm:px-4 ${FOCUS} ${mode === m ? 'bg-white text-ink shadow' : 'text-ink/60 dark:text-white/60'}`}>{l}</button>
+                className={`min-h-[44px] flex-1 rounded-lg px-3 text-sm font-semibold transition sm:flex-none sm:px-4 ${FOCUS} ${mode === m ? 'bg-white text-ink shadow' : 'text-ink/60 dark:text-white/60'}`}>{l}</button>
             ))}
           </div>
         </header>
@@ -88,7 +88,7 @@ export default function App() {
         <nav className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Filter drills">
           {TAGS.map(t => (
             <button key={t.id} type="button" aria-pressed={filter === t.id} onClick={() => changeFilter(t.id)}
-              className={`min-h-[40px] flex-none rounded-full border-2 px-4 text-sm font-semibold transition ${FOCUS} ${filter === t.id ? 'border-ink bg-ink text-white dark:border-white dark:bg-white dark:text-ink' : 'border-ink/15 dark:border-white/20'}`}>{t.label}</button>
+              className={`min-h-[44px] flex-none rounded-full border-2 px-4 text-sm font-semibold transition ${FOCUS} ${filter === t.id ? 'border-ink bg-ink text-white dark:border-white dark:bg-white dark:text-ink' : 'border-ink/15 dark:border-white/20'}`}>{t.label}</button>
           ))}
         </nav>
 
