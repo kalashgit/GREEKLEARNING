@@ -7,13 +7,26 @@ const APP_SHELL = [
   '/apple-touch-icon.png',
   '/icon-512.png'
 ];
+const DRILL_PHOTOS = [
+  'close-grip-open-angle', 'close-guard', 'elbows-tight', 'foot-on-hip',
+  'hand-on-shoulder', 'head-up', 'hold-his-arm', 'keep-distance-stand',
+  'knee-on-belly', 'knee-to-chest', 'open-legs', 'pass-guard',
+  'pull-knee-turn-hip', 'pull-leg-to-me', 'pull-sleeve', 'push-hip',
+  'step-on-mat', 'technical-standup', 'turn-to-side'
+].map((id) => `/photos/${id}.jpg`);
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const page = await fetch('/');
+    await cache.put('/index.html', page.clone());
+    const html = await page.text();
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
+      .map((match) => match[1])
+      .filter((path) => path.startsWith('/'));
+    await cache.addAll([...APP_SHELL, ...assets, ...DRILL_PHOTOS]);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
