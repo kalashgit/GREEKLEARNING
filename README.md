@@ -1,72 +1,60 @@
 # GREEKLEARNING — Greek BJJ Reps
 
-Practice Greek Brazilian Jiu-Jitsu mat phrases with real photos, word-by-word breakdowns, and voice.
-Vite + React + TypeScript + Tailwind. Deploys to Vercel with zero config.
+Practice practical spoken Greek for Brazilian Jiu-Jitsu with visual drills, word-by-word breakdowns, active recall and voice input.
 
-## Modes
+Built with Vite, React, TypeScript and Tailwind. Designed mobile-first for iPhone and deployable to Vercel.
+
+## Learning modes
 
 | Mode | You see | You do |
 |---|---|---|
-| **Flashcard** | Photo + Greek sentence | Reveal the word breakdown, tap words for their role |
-| **Pick picture** | Greek sentence | Choose the matching photo out of 3 |
-| **Say it** | Photo only | Type or speak the Greek; checked word by word |
+| **Flashcard** | Photo + Greek sentence | Recall, reveal the word breakdown, inspect each word's role |
+| **Pick picture** | Greek sentence + three photos | Match the sentence to the correct action |
+| **Say it** | Photo only | Type or dictate the Greek; get word-by-word feedback |
 
-Filters: core verbs (κρατάω · βάζω · τραβάω), singular/plural, μου vs του, guard & movement.
-Keys: `Space` breakdown · `←` `→` cards · `1–3` answer in Pick picture.
-Tap any photo to open it full screen; tap again to zoom.
+Filters cover core verbs, singular/plural forms, possessives and guard/movement. Your selected mode, filter, score and custom photos stay in browser storage. Custom photos are stored locally in IndexedDB.
 
-## Project structure
+## iPhone home-screen installation
 
-```
-GREEKLEARNING/
-├── docs/
-│   ├── BLUEPRINT.md        Original brief + build phase status
-│   └── CONTENT-GUIDE.md    How to add drills, words and photos
-├── public/
-│   ├── favicon.svg
-│   └── photos/             One photo per drill: <drill-id>.jpg
-├── src/
-│   ├── main.tsx            Entry point
-│   ├── App.tsx             Layout, modes, filters, keyboard, scoring
-│   ├── index.css           Tailwind + global styles
-│   ├── components/
-│   │   ├── Media.tsx       Photo (full frame, blurred fill) or drawn fallback
-│   │   ├── PhotoPanel.tsx  Main photo + "Use my photo" / Reset + zoom
-│   │   ├── Lightbox.tsx    Full-screen photo viewer with tap-to-zoom
-│   │   ├── Tokens.tsx      Tappable word chips + role inspector
-│   │   ├── Legend.tsx      Colour key for word roles
-│   │   └── SayIt.tsx       Type / speak answer (Web Speech, el-GR)
-│   ├── hooks/
-│   │   └── usePhotos.ts    User photos saved in IndexedDB
-│   ├── data/
-│   │   └── drills.ts       All drills (sentence, label, tags, form note)
-│   └── lib/
-│       ├── lexicon.ts      Word → role + short note
-│       ├── answerCheck.ts  Word-by-word answer scoring (accent-aware)
-│       ├── utils.ts        Safe localStorage, shuffle
-│       └── ui.ts           Shared UI class strings
-├── index.html
-├── tailwind.config.js      Colours: mat blue, belt red, gold, ink
-├── vercel.json
-└── package.json
-```
+1. Deploy the app to an HTTPS host (Vercel is configured in this repository).
+2. Open the deployed URL in **Safari** on your iPhone.
+3. Tap **Share** → **Add to Home Screen**.
+4. Keep **Open as Web App** enabled if Safari shows that option, then tap **Add**.
+
+The app manifest requests standalone display and the iOS web-app metadata supports the home-screen experience. The service worker caches the app shell and same-origin files after the first successful visit.
+
+## Offline and voice notes
+
+- Open the app online at least once so the service worker can install and cache the shell and the files you visit.
+- Previously visited app screens and cached same-origin assets can then load offline. First-time pages/assets cannot be downloaded while offline.
+- Your progress and custom photos are stored on that device/browser; they do not sync between devices.
+- Browser speech recognition is not consistently available in an iOS home-screen web app. Use the iPhone Greek keyboard's Dictation microphone in **Say it** mode when the in-app microphone is unavailable.
+- The Google-hosted font is an enhancement only; system fonts remain as a fallback.
+
+## Accessibility
+
+- Keyboard navigation for the practice controls.
+- Visible focus indicators and a skip-to-practice link.
+- Touch targets of at least 44px for primary controls.
+- Semantic labels, Greek language tags and live feedback for word inspection.
+- Reduced-motion preference support and system dark mode.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build into dist/
-npm run typecheck  # optional strict TypeScript check
+npm run dev
+npm run build
+npm run typecheck
 ```
 
-## Deploy (Vercel)
+## Deploy with Vercel
 
-1. vercel.com/new → sign in with GitHub → Import **GREEKLEARNING**
-2. Deploy (settings come from `vercel.json`)
+1. Import **kalashgit/GREEKLEARNING** at vercel.com/new.
+2. Keep the framework preset as Vite.
+3. Build command: `npm run build`; output directory: `dist`.
+4. Deploy. Pushes to the connected production branch redeploy automatically.
 
-Every push to `main` redeploys automatically.
+## Add a drill or photo
 
-## Voice input
-
-"Say it" uses the browser's speech recognition in Greek (`el-GR`). Works in Safari (iOS/macOS) and Chrome on the deployed HTTPS site. Allow microphone access on first tap.
+See [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md). Drill content lives in `src/data/drills.ts`; add its photo as `public/photos/<drill-id>.jpg`.
