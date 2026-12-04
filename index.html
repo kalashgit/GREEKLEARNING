@@ -2,21 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#1747b5" />
-    <title>Greek BJJ Reps</title>
+    <meta name="description" content="Practice practical spoken Greek for Brazilian Jiu-Jitsu with photo drills, word breakdowns and speaking practice." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Greek Reps" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Greek BJJ Reps — Στο στρώμα</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script>
-      // follow system dark mode
+      // Follow the device's appearance preference.
       (function () {
         var m = window.matchMedia('(prefers-color-scheme: dark)');
         var set = function () { document.documentElement.classList.toggle('dark', m.matches); };
-        set(); m.addEventListener('change', set);
+        set();
+        if (m.addEventListener) m.addEventListener('change', set);
       })();
     </script>
   </head>
