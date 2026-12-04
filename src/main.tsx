@@ -9,11 +9,11 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
-// The app shell and all built-in drill photos are cached for offline use.
-if ('serviceWorker' in navigator) {
+// Service workers are only available on HTTPS (or localhost).
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // The app remains usable online if service-worker registration is unavailable.
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.error('Greek Reps offline support could not be registered:', error);
     });
   });
 }

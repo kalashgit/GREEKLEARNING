@@ -19,7 +19,7 @@ Filters cover core verbs, singular/plural, possessives and guard/movement. Keybo
 1. Deploy the app to an HTTPS host (Vercel is configured for this project).
 2. Open the deployed URL in **Safari** on the iPhone.
 3. Tap **Share** → **Add to Home Screen**.
-4. Keep **Open as Web App** enabled, then tap **Add**.
+4. Keep **Open as Web App** enabled if Safari shows that option, then tap **Add**.
 
 Launch it from the new home-screen icon. It opens in its own app window rather than a normal Safari tab.
 
@@ -30,12 +30,14 @@ Launch it from the new home-screen icon. It opens in its own app window rather t
 - Your score, selected mode and filter are saved in this browser.
 - Replacement photos are stored locally in IndexedDB on that device; they are not uploaded or synced.
 - Speech recognition depends on browser/iOS support and may need a network connection. If it is unavailable in the installed app, use the Greek keyboard's Dictation or type the answer. Offline app access does not guarantee offline speech recognition.
+- The Google-hosted font is an enhancement only; system fonts remain as a fallback.
 
 When a new version is deployed, open the app once while online so its service worker can install the updated cache.
 
 ## Accessibility
 
 - Large touch targets, visible keyboard focus and semantic labels for controls.
+- A skip-to-practice link and keyboard navigation for practice controls.
 - Screen-reader announcements for score and answer feedback.
 - Reduced-motion preference is respected.
 - Colour is not the only signal for correct/incorrect answers; text feedback is also shown.
@@ -81,3 +83,7 @@ Import **kalashgit/GREEKLEARNING** into Vercel and deploy with the repository's 
 ## Voice input
 
 “Say it” uses browser speech recognition with the Greek locale (`el-GR`). Allow microphone access when prompted. On iPhone, the keyboard microphone with a Greek keyboard is the fallback; speech recognition support differs between Safari tabs and installed web apps.
+
+## Add a drill or photo
+
+See [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md). Drill content lives in `src/data/drills.ts`; add its photo as `public/photos/<drill-id>.jpg`.

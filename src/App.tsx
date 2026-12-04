@@ -65,6 +65,7 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.target instanceof HTMLElement && e.target.closest('button') && [' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
       else if (e.key === ' ' && mode !== 'say') { e.preventDefault(); setReveal(r => !r); }
@@ -86,22 +87,22 @@ export default function App() {
       <div className="mx-auto max-w-5xl px-4 pb-16 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Στο στρώμα <span className="font-medium text-ink/50 dark:text-white/50">Greek BJJ reps</span></h1>
-          <div className="flex w-full rounded-xl bg-ink/10 p-1 sm:w-auto dark:bg-white/10" role="tablist" aria-label="Practice mode">
+          <nav className="flex w-full rounded-xl bg-ink/10 p-1 sm:w-auto dark:bg-white/10" aria-label="Practice mode">
             {MODES.map(([m, l]) => (
-              <button key={m} id={`mode-${m}`} role="tab" aria-selected={mode === m} aria-controls="practice-panel" tabIndex={mode === m ? 0 : -1} onClick={() => changeMode(m)}
+              <button key={m} type="button" aria-pressed={mode === m} onClick={() => changeMode(m)}
                 className={`min-h-[44px] flex-1 rounded-lg px-3 text-sm font-semibold transition sm:flex-none sm:px-4 ${FOCUS} ${mode === m ? 'bg-white text-ink shadow' : 'text-ink/60 dark:text-white/60'}`}>{l}</button>
             ))}
-          </div>
+          </nav>
         </header>
 
         <nav className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Filter drills">
           {TAGS.map(t => (
-            <button key={t.id} onClick={() => changeFilter(t.id)} aria-pressed={filter === t.id}
+            <button key={t.id} type="button" aria-pressed={filter === t.id} onClick={() => changeFilter(t.id)}
               className={`min-h-[44px] flex-none rounded-full border-2 px-4 text-sm font-semibold transition ${FOCUS} ${filter === t.id ? 'border-ink bg-ink text-white dark:border-white dark:bg-white dark:text-ink' : 'border-ink/15 dark:border-white/20'}`}>{t.label}</button>
           ))}
         </nav>
 
-        <main id="practice-panel" role="tabpanel" aria-labelledby={`mode-${mode}`} className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <main id="main-content" tabIndex={-1} className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           {mode === 'pick' ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1" aria-label="Choose the matching picture">
               {options.map((o, n) => {
@@ -155,9 +156,9 @@ export default function App() {
             )}
 
             <div className="mt-auto flex gap-3 pt-2">
-              <button onClick={() => go(-1)} aria-label="Previous card"
+              <button type="button" onClick={() => go(-1)} aria-label="Previous card"
                 className={`min-h-[52px] flex-1 rounded-xl bg-ink/10 text-lg font-bold dark:bg-white/10 ${FOCUS}`}>←</button>
-              <button onClick={() => go(1)} aria-label="Next card"
+              <button type="button" onClick={() => go(1)} aria-label="Next card"
                 className={`min-h-[52px] flex-[2] rounded-xl bg-ink text-lg font-bold text-white dark:bg-white dark:text-ink ${FOCUS}`}>Next →</button>
             </div>
             <p className="hidden text-xs text-ink/45 sm:block dark:text-white/45">
