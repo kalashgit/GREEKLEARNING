@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'greeklearning-v1';
+const CACHE_VERSION = 'greeklearning-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -28,11 +28,22 @@ const APP_SHELL = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    await cache.addAll(APP_SHELL);
+
+    // Vite fingerprints production JS/CSS filenames. Cache those too, so the
+    // first installed release can launch offline without a warm-up reload.
+    const response = await fetch('/index.html');
+    if (response.ok) {
+      const html = await response.text();
+      const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
+        .map(match => match[1])
+        .filter(path => path.startsWith('/'));
+      await Promise.all(assets.map(path => cache.add(path).catch(() => undefined)));
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
