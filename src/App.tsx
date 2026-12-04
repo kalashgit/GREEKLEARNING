@@ -82,7 +82,7 @@ export default function App() {
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => changeMode(m)}
                 className={`min-h-[44px] flex-1 rounded-lg px-3 text-sm font-semibold transition sm:flex-none sm:px-4 ${FOCUS} ${mode === m ? 'bg-white text-ink shadow' : 'text-ink/60 dark:text-white/60'}`}>{l}</button>
             ))}
-          </div>
+          </nav>
         </header>
 
         <nav className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Filter drills">
