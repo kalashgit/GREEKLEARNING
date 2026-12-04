@@ -1,12 +1,19 @@
 {
+  "id": "/",
   "name": "Greek BJJ Reps",
-  "short_name": "BJJ Greek",
+  "short_name": "Greek Reps",
+  "description": "Practice spoken Greek for Brazilian Jiu-Jitsu with visual drills, word breakdowns and recall.",
+  "lang": "en",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#0c1018",
   "theme_color": "#1747b5",
+  "categories": ["education", "training"],
   "icons": [
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
