@@ -15,7 +15,7 @@ Learning targets:
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Scaffold, drill card, mode toggle, filters, word chips, form note, keyboard | Done |
-| 2 | 15–20 drills with photos | Done: 19 drills, 19 photos |
+| 2 | 15–20 drills with photos | Done: 44 drills, 44 photos |
 | 3 | Match sentence → picture, role highlighting | Done (+ "Say it" mode: picture → typed/spoken Greek) |
 | 4 | GitHub + Vercel | Repo: GREEKLEARNING |
 
