@@ -1,4 +1,4 @@
-const CACHE_NAME = 'greek-reps-v1';
+const CACHE_NAME = 'greek-reps-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -12,7 +12,13 @@ const DRILL_PHOTOS = [
   'hand-on-shoulder', 'head-up', 'hold-his-arm', 'keep-distance-stand',
   'knee-on-belly', 'knee-to-chest', 'open-legs', 'pass-guard',
   'pull-knee-turn-hip', 'pull-leg-to-me', 'pull-sleeve', 'push-hip',
-  'step-on-mat', 'technical-standup', 'turn-to-side'
+  'step-on-mat', 'technical-standup', 'turn-to-side',
+  'take-lapel', 'pull-belt', 'hold-ankle', 'sole-on-hip', 'push-knee',
+  'hold-wrist', 'break-grip', 'body-close', 'hips-high', 'chest-pressure',
+  'hold-neck', 'sweep-to-mat', 'loses-balance', 'keep-base', 'leg-inside',
+  'foot-press-hip', 'back-to-mat', 'elbow-space', 'attack-from-guard',
+  'escape-to-side', 'pass-leg-angle', 'shoulder-down', 'pull-arm-little',
+  'standup-keep-grip', 'pressure-keep-angle'
 ].map((id) => `/photos/${id}.jpg`);
 
 self.addEventListener('install', (event) => {
