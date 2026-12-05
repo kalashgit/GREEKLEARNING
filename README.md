@@ -1,43 +1,71 @@
 # GREEKLEARNING — Greek BJJ Reps
 
-Practice practical spoken Greek for Brazilian Jiu-Jitsu with visual drills, word-by-word breakdowns, active recall and voice input.
+Practice practical spoken Greek for Brazilian Jiu-Jitsu with real photos, word-by-word breakdowns and speaking practice.
 
-Built with Vite, React, TypeScript and Tailwind. Designed mobile-first for iPhone and deployable to Vercel.
+Built with Vite, React, TypeScript and Tailwind. Designed mobile-first and deployable to Vercel.
 
-## Learning modes
+## Practice modes
 
 | Mode | You see | You do |
 |---|---|---|
-| **Flashcard** | Photo + Greek sentence | Recall, reveal the word breakdown, inspect each word's role |
-| **Pick picture** | Greek sentence + three photos | Match the sentence to the correct action |
-| **Say it** | Photo only | Type or dictate the Greek; get word-by-word feedback |
+| **Flashcard** | Photo + Greek sentence | Reveal the word breakdown and tap words for their role |
+| **Pick picture** | Greek sentence + three photos | Choose the matching photo |
+| **Say it** | Photo only | Type or dictate the Greek; answers are checked word by word |
 
-Filters cover core verbs, singular/plural forms, possessives and guard/movement. Your selected mode, filter, score and custom photos stay in browser storage. Custom photos are stored locally in IndexedDB.
+Filters cover core verbs, singular/plural, possessives and guard/movement. Keyboard shortcuts: `Space` for breakdown, `←` / `→` for cards, `1–3` to answer in Pick picture.
 
-## iPhone home-screen installation
+## Install on iPhone
 
-1. Deploy the app to an HTTPS host (Vercel is configured in this repository).
-2. Open the deployed URL in **Safari** on your iPhone.
+1. Deploy the app to an HTTPS host (Vercel is configured for this project).
+2. Open the deployed URL in **Safari** on the iPhone.
 3. Tap **Share** → **Add to Home Screen**.
 4. Keep **Open as Web App** enabled if Safari shows that option, then tap **Add**.
 
-The app manifest requests standalone display and the iOS web-app metadata supports the home-screen experience. The service worker caches the app shell and same-origin files after the first successful visit.
+Launch it from the new home-screen icon. It opens in its own app window rather than a normal Safari tab.
 
-## Offline and voice notes
+## Offline behaviour
 
-- Open the app online at least once so the service worker can install and cache the shell and the files you visit.
-- Previously visited app screens and cached same-origin assets can then load offline. First-time pages/assets cannot be downloaded while offline.
-- Your progress and custom photos are stored on that device/browser; they do not sync between devices.
-- Browser speech recognition is not consistently available in an iOS home-screen web app. Use the iPhone Greek keyboard's Dictation microphone in **Say it** mode when the in-app microphone is unavailable.
+- The service worker caches the app shell, built JavaScript/CSS and all 19 bundled drill photos.
+- After the first successful load and service-worker installation, the trainer can reopen without a connection.
+- Your score, selected mode and filter are saved in this browser.
+- Replacement photos are stored locally in IndexedDB on that device; they are not uploaded or synced.
+- Speech recognition depends on browser/iOS support and may need a network connection. If it is unavailable in the installed app, use the Greek keyboard's Dictation or type the answer. Offline app access does not guarantee offline speech recognition.
 - The Google-hosted font is an enhancement only; system fonts remain as a fallback.
+
+When a new version is deployed, open the app once while online so its service worker can install the updated cache.
 
 ## Accessibility
 
-- Keyboard navigation for the practice controls.
-- Visible focus indicators and a skip-to-practice link.
-- Touch targets of at least 44px for primary controls.
-- Semantic labels, Greek language tags and live feedback for word inspection.
-- Reduced-motion preference support and system dark mode.
+- Large touch targets, visible keyboard focus and semantic labels for controls.
+- A skip-to-practice link and keyboard navigation for practice controls.
+- Screen-reader announcements for score and answer feedback.
+- Reduced-motion preference is respected.
+- Colour is not the only signal for correct/incorrect answers; text feedback is also shown.
+
+## Project structure
+
+```
+GREEKLEARNING/
+├── docs/
+│   ├── BLUEPRINT.md
+│   └── CONTENT-GUIDE.md
+├── public/
+│   ├── photos/             One photo per drill: <drill-id>.jpg
+│   ├── manifest.webmanifest
+│   ├── sw.js               Offline app-shell and photo cache
+│   ├── apple-touch-icon.png
+│   └── icon-512.png
+├── src/
+│   ├── App.tsx
+│   ├── components/
+│   ├── data/drills.ts
+│   ├── hooks/usePhotos.ts
+│   └── lib/
+├── index.html
+├── package.json
+├── vercel.json
+└── vite.config.ts
+```
 
 ## Run locally
 
@@ -48,12 +76,13 @@ npm run build
 npm run typecheck
 ```
 
-## Deploy with Vercel
+## Deploy
 
-1. Import **kalashgit/GREEKLEARNING** at vercel.com/new.
-2. Keep the framework preset as Vite.
-3. Build command: `npm run build`; output directory: `dist`.
-4. Deploy. Pushes to the connected production branch redeploy automatically.
+Import **kalashgit/GREEKLEARNING** into Vercel and deploy with the repository's existing configuration. Pushes to `main` trigger redeployment when the Vercel project is connected.
+
+## Voice input
+
+“Say it” uses browser speech recognition with the Greek locale (`el-GR`). Allow microphone access when prompted. On iPhone, the keyboard microphone with a Greek keyboard is the fallback; speech recognition support differs between Safari tabs and installed web apps.
 
 ## Add a drill or photo
 
