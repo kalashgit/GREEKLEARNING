@@ -4,7 +4,7 @@ import type { DrillItem } from '../data/drills';
 /* ---------- Media: your photo → public GIF/image → drawn mat fallback ---------- */
 export function Media({ item, photo, compact = false, hideHint = false }: { item: DrillItem; photo?: string; compact?: boolean; hideHint?: boolean }) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [item.mediaUrl]);
+  useEffect(() => { setFailed(false); }, [item.mediaUrl]);
   const src = photo || (!failed ? item.mediaUrl : '');
   if (src) {
     // Whole photo always visible (contain), with a blurred copy filling the frame behind it.

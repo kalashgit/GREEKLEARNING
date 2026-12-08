@@ -35,3 +35,11 @@ Roles: `verb`, `body`, `possessive`, `article`, `prep`, `word`. The role sets th
 ## Tags → filters
 
 Filter buttons are defined in `TAGS` at the top of `drills.ts`. Add a tag there and to the `TagId` type to create a new filter.
+
+## Adding English answers (Translate mode)
+
+In `src/data/drills.ts` each drill has `keys`: a list of synonym groups, one per concept. An answer is Right when every group has a match, Close at 60%+ of groups (3+ groups). Example: `[['put','place'],['foot'],['hip']]`. If the Greek has μου/του, add the drill to `OWN` so "my" vs "his" must sit before the right noun.
+
+## Adding vocab
+
+Add an entry to `src/data/vocab.ts`: `kind` (noun/verb), `greek`, `article` or `command`, `english`, `photo` (a file in `public/photos/`), `focus: [x%, y%]` for the circle on the photo, and `example` (a drill id). Counts in the filter chips in `App.tsx` and the Progress denominator update from the data; update the chip labels by hand.
