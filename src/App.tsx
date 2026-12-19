@@ -9,11 +9,12 @@ import { PhotoPanel } from './components/PhotoPanel';
 import { Tokens } from './components/Tokens';
 import { Legend } from './components/Legend';
 import { SayIt } from './components/SayIt';
+import { MatchSession } from './components/MatchSession';
 
-type Mode = 'flash' | 'pick' | 'say';
+type Mode = 'flash' | 'pick' | 'say' | 'match';
 type Filter = 'all' | TagId;
 
-const MODES: [Mode, string][] = [['flash', 'Flashcard'], ['pick', 'Pick picture'], ['say', 'Say it']];
+const MODES: [Mode, string][] = [['flash', 'Flashcard'], ['pick', 'Pick picture'], ['say', 'Say it'], ['match', 'Match']];
 
 function readScore() {
   try {
@@ -25,7 +26,7 @@ function readScore() {
 
 /* ---------- App ---------- */
 export default function App() {
-  const [mode, setMode] = useState<Mode>(() => { const m = store.get('gbjj-mode', 'flash'); return (['flash', 'pick', 'say'].includes(m) ? m : 'flash') as Mode; });
+  const [mode, setMode] = useState<Mode>(() => { const m = store.get('gbjj-mode', 'flash'); return (['flash', 'pick', 'say', 'match'].includes(m) ? m : 'flash') as Mode; });
   const [filter, setFilter] = useState<Filter>(() => store.get('gbjj-filter', 'all') as Filter);
   const [idx, setIdx] = useState(0);
   const [reveal, setReveal] = useState(false);
@@ -64,6 +65,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (mode === 'match') return;
       if (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       if (e.target instanceof HTMLElement && e.target.closest('button') && [' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
@@ -102,7 +104,8 @@ export default function App() {
           ))}
         </nav>
 
-        <main id="main-content" tabIndex={-1} className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <main id="main-content" tabIndex={-1} className={mode === 'match' ? 'mt-5' : 'mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]'}>
+          {mode === 'match' ? <MatchSession key={filter} pool={deck} /> : <>
           {mode === 'pick' ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1" aria-label="Choose the matching picture">
               {options.map((o, n) => {
@@ -165,6 +168,7 @@ export default function App() {
               {mode === 'say' ? 'Enter: check · ← →: cards (outside the text box)' : `Space: breakdown · ← →: cards${mode === 'pick' ? ' · 1–3: answer' : ''}`}
             </p>
           </section>
+          </>}
         </main>
       </div>
     </div>
