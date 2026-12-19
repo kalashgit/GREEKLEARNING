@@ -11,8 +11,9 @@ Built with Vite, React, TypeScript and Tailwind. Designed mobile-first and deplo
 | **Flashcard** | Photo + Greek sentence | Reveal the word breakdown and tap words for their role |
 | **Pick picture** | Greek sentence + three photos | Choose the matching photo |
 | **Say it** | Photo only | Type or dictate the Greek; answers are checked word by word |
+| **Match** | Five Greek sentences and English action labels at a time | Pair each sentence with its translation; only first-try matches count |
 
-Filters cover core verbs, singular/plural, possessives and guard/movement. Keyboard shortcuts: `Space` for breakdown, `←` / `→` for cards, `1–3` to answer in Pick picture.
+Match sessions use 5, 10 or 20 random drills from the selected filter and offer missed drills for another round. Filters cover core verbs, singular/plural, possessives and guard/movement. Keyboard shortcuts: `Space` for breakdown, `←` / `→` for cards, `1–3` to answer in Pick picture.
 
 ## Install on iPhone
 
